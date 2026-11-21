@@ -131,7 +131,6 @@ export class TableNodeType implements NodeTypeDefinition {
   readonly label = '表格';
   readonly defaultData = {};
   readonly defaultAspectLocked = false;
-  readonly quickConnect = false;
   readonly tabNavigatesTextBlocks = true;
   readonly resize: NodeResizeAxes = 'none';
   readonly layoutTriggerFields = ['table'] as const;

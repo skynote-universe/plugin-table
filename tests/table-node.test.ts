@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deriveCanvasTheme, LIGHT_CANVAS_THEME_SEED, type NodeEntity } from '@skynote/core';
+import { deriveCanvasTheme, LIGHT_CANVAS_THEME_SEED, type NodeEntity, type NodeTypeDefinition } from '@skynote/core';
 import { TableNodeType } from '../src/table-node';
 import { tableThemeRegistry } from '../src/themes';
 import { DEFAULT_COLUMN_WIDTH, DEFAULT_ROW_HEIGHT, TABLE_NODE_TYPE, cellKey } from '../src/types';
@@ -49,7 +49,7 @@ describe('TableNodeType Definition & Compose IR', () => {
     expect(nodeType.type).toBe(TABLE_NODE_TYPE);
     expect(nodeType.label).toBe('表格');
     expect(nodeType.defaultAspectLocked).toBe(false);
-    expect(nodeType.quickConnect).toBe(false);
+    expect((nodeType as NodeTypeDefinition).quickConnect).not.toBe(true);
     expect(nodeType.resize).toBe('none');
     expect(nodeType.supportsCornerRadius()).toBe(false);
   });
