@@ -5,7 +5,7 @@
 
 import type { RectBounds } from '@skynote/core';
 
-export const TABLE_PLUGIN_ID = '@skynote-pro/plugin-table';
+export const TABLE_PLUGIN_ID = '@skynote/plugin-table';
 export const TABLE_PLUGIN_PRIORITY = 35;
 export const TABLE_INPUT_SCOPE_ID = 'table:cell-selection';
 export const TABLE_INPUT_SCOPE_PRIORITY = 60;

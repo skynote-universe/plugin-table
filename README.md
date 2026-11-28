@@ -10,9 +10,17 @@
 - 选择、增删和重排行列，调整行高和列宽。
 - 分别设置主题色和网格框线，支持经典网格、简洁横线和三线表。
 
-## 源码开发
+## 安装与接入
 
-包名为 `@skynote-pro/plugin-table`。当前通过 pnpm 工作区解析 SkyNote 基础 SDK 依赖，公共 npm 暂无安装入口。宿主可以用 `createPlugins()` 装配插件。
+包名为 `@skynote/plugin-table`（需配合 `@skynote/core@beta` 使用）。个人非商业用途及开发测试评估免费；生产使用与对外交付需取得书面商业授权，详见 [许可证](./LICENSE)。
+
+```sh
+pnpm add @skynote/core@beta @skynote/plugin-table@beta
+```
+
+宿主可以用 `createPlugins()` 装配插件。
+
+## 源码开发
 
 在新工作区中装配基础 SDK，再将本插件检出到 `pro/plugin-table`。
 
@@ -22,8 +30,8 @@ cd skynote
 node scripts/bootstrap.mjs
 git clone --branch main https://github.com/skynote-universe/plugin-table.git pro/plugin-table
 pnpm install --no-frozen-lockfile
-pnpm --filter @skynote-pro/plugin-table typecheck
-pnpm --filter @skynote-pro/plugin-table test
+pnpm --filter @skynote/plugin-table typecheck
+pnpm --filter @skynote/plugin-table test
 ```
 
 工作区使用 Node.js 22.12 或更高版本和 pnpm 10.12.4。加入插件后，安装会更新本地锁文件，以记录额外的工作区包。
